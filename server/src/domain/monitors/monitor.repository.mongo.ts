@@ -623,6 +623,8 @@ class MongoMonitorsRepository extends MongoRepository implements IMonitorsReposi
 			customUpCodes: doc.customUpCodes ?? [],
 			secretSet: doc.secretSet ?? false,
 			heartbeatSlug: doc.heartbeatSlug ?? undefined,
+			// Subdocuments carry mongoose internals, so map to plain header pairs
+			headers: (doc.headers ?? []).map(({ key, value }) => ({ key, value })),
 			cpuAlertThreshold: doc.cpuAlertThreshold,
 			cpuAlertCounter: doc.cpuAlertCounter,
 			memoryAlertThreshold: doc.memoryAlertThreshold,

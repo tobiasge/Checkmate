@@ -20,6 +20,11 @@ import {
 import { hardwareMetricsSchema } from "@/domain/checks/check.hardware.schema.js";
 import { monitorStatsSchema } from "@/domain/monitor-stats/monitor-stats.schema.js";
 
+export const monitorHeaderSchema = z.object({
+	key: z.string(),
+	value: z.string(),
+});
+
 export const monitorSchema = z.object({
 	id: z.string(),
 	userId: z.string(),
@@ -50,6 +55,7 @@ export const monitorSchema = z.object({
 	secret: z.string().optional(),
 	secretSet: z.boolean().optional(),
 	heartbeatSlug: z.string().optional(),
+	headers: z.array(monitorHeaderSchema).optional(),
 	cpuAlertThreshold: z.number(),
 	cpuAlertCounter: z.number(),
 	memoryAlertThreshold: z.number(),

@@ -14,6 +14,7 @@ import type {
 	gameSchema,
 	gamesMapSchema,
 	hardwareMetricsResultSchema,
+	monitorHeaderSchema,
 	monitorSchema,
 	monitorTypeCountSchema,
 	monitorsSummarySchema,
@@ -153,6 +154,7 @@ export type HttpMethod = (typeof HttpMethods)[number];
 export const MAX_RECENT_CHECKS = 50;
 export const DASHBOARD_DEFAULT_LIMIT = 5;
 
+export type MonitorHeader = z.infer<typeof monitorHeaderSchema>;
 export type Monitor = z.infer<typeof monitorSchema>;
 export type MonitorsSummary = z.infer<typeof monitorsSummarySchema>;
 export type MonitorTypeCount = z.infer<typeof monitorTypeCountSchema>[];
